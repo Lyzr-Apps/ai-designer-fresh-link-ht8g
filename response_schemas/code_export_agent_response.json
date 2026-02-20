@@ -1,0 +1,22 @@
+{
+  "agent_name": "Code Export Agent",
+  "agent_id": "6998e9b4e1522e8a48d1d2ba",
+  "description": "Formats and packages generated design code for export as clean HTML/CSS or React components; prepares Figma-compatible structured output",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "html_export": "string",
+    "react_export": "string",
+    "figma_structure": "string",
+    "dependencies": "string",
+    "export_notes": "string"
+  },
+  "example_response": {
+    "html_export": "Clean production-ready HTML/CSS code",
+    "react_export": "Clean React component with imports/exports",
+    "figma_structure": "JSON structure for Figma import",
+    "dependencies": "Required npm packages as comma-separated list",
+    "export_notes": "Export notes and manual steps needed"
+  }
+}

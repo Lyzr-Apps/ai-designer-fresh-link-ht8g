@@ -1,0 +1,34 @@
+{
+  "agent_name": "Component Suggestion Agent",
+  "agent_id": "6998e9b47acfd7d95876f9d1",
+  "description": "Recommends relevant UI components and patterns based on user's current design context or search query; provides code snippets for quick insertion",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "components": [
+      {
+        "name": "string",
+        "category": "string",
+        "description": "string",
+        "html_snippet": "string",
+        "react_snippet": "string"
+      }
+    ],
+    "context_analysis": "string",
+    "usage_tips": "string"
+  },
+  "example_response": {
+    "components": [
+      {
+        "name": "Component name",
+        "category": "Component category",
+        "description": "Component description",
+        "html_snippet": "HTML/CSS code snippet",
+        "react_snippet": "React component code snippet"
+      }
+    ],
+    "context_analysis": "Analysis of how components relate to user needs",
+    "usage_tips": "Tips for integrating the components"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "agent_name": "Design Generation Agent",
+  "agent_id": "6998e9b34657541456743d1d",
+  "description": "Takes natural language UI descriptions and generates production-ready HTML/CSS/React code; supports multi-turn conversation for iterative design refinement",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "html_code": "string",
+    "react_code": "string",
+    "description": "string",
+    "design_notes": "string"
+  },
+  "example_response": {
+    "html_code": "Complete HTML/CSS code for live preview",
+    "react_code": "React component version of the design",
+    "description": "Brief description of the generated design",
+    "design_notes": "Design decisions and improvement suggestions"
+  }
+}

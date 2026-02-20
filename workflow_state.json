@@ -1,0 +1,48 @@
+{
+  "project": "StitchCraft - AI-Powered UI Design Studio",
+  "agents": {
+    "design_generation_agent": {
+      "agent_id": "6998e9b34657541456743d1d",
+      "name": "Design Generation Agent",
+      "description": "Takes natural language UI descriptions and generates production-ready HTML/CSS/React code; supports multi-turn conversation for iterative design refinement",
+      "provider": "Google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "response_schema_file": "response_schemas/design_generation_agent_response.json"
+    },
+    "code_export_agent": {
+      "agent_id": "6998e9b4e1522e8a48d1d2ba",
+      "name": "Code Export Agent",
+      "description": "Formats and packages generated design code for export as clean HTML/CSS or React components; prepares Figma-compatible structured output",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "response_schema_file": "response_schemas/code_export_agent_response.json"
+    },
+    "component_suggestion_agent": {
+      "agent_id": "6998e9b47acfd7d95876f9d1",
+      "name": "Component Suggestion Agent",
+      "description": "Recommends relevant UI components and patterns based on user's current design context or search query; provides code snippets for quick insertion",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "response_schema_file": "response_schemas/component_suggestion_agent_response.json"
+    }
+  },
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Input", "nodeCategory": "input"},
+      {"id": "design_generation_agent", "type": "Agent", "label": "Design Generation Agent", "nodeCategory": "agent"},
+      {"id": "code_export_agent", "type": "Agent", "label": "Code Export Agent", "nodeCategory": "agent"},
+      {"id": "component_suggestion_agent", "type": "Agent", "label": "Component Suggestion Agent", "nodeCategory": "agent"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "design_generation_agent"},
+      {"source": "design_generation_agent", "target": "code_export_agent"},
+      {"source": "code_export_agent", "target": "component_suggestion_agent"}
+    ]
+  }
+}
